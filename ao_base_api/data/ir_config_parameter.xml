@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- JWT Configuration -->
+        <record id="ao_api_jwt_secret_key" model="ir.config_parameter">
+            <field name="key">ao_base_api.jwt_secret_key</field>
+            <field name="value">CHANGE-ME-TO-A-RANDOM-SECRET</field>
+        </record>
+        <record id="ao_api_jwt_algorithm" model="ir.config_parameter">
+            <field name="key">ao_base_api.jwt_algorithm</field>
+            <field name="value">HS256</field>
+        </record>
+        <record id="ao_api_access_token_expiry" model="ir.config_parameter">
+            <field name="key">ao_base_api.access_token_expiry_minutes</field>
+            <field name="value">30</field>
+        </record>
+        <record id="ao_api_refresh_token_expiry" model="ir.config_parameter">
+            <field name="key">ao_base_api.refresh_token_expiry_days</field>
+            <field name="value">7</field>
+        </record>
+
+        <!-- Rate Limiting -->
+        <record id="ao_api_rate_limit_enabled" model="ir.config_parameter">
+            <field name="key">ao_base_api.rate_limit_enabled</field>
+            <field name="value">True</field>
+        </record>
+
+        <!-- Request Logging -->
+        <record id="ao_api_log_retention_days" model="ir.config_parameter">
+            <field name="key">ao_base_api.log_retention_days</field>
+            <field name="value">30</field>
+        </record>
+
+        <!-- Firebase / FCM Notifications -->
+        <record id="ao_api_firebase_credentials_path" model="ir.config_parameter">
+            <field name="key">ao_base_api.firebase_credentials_path</field>
+            <field name="value"></field>
+        </record>
+        <record id="ao_api_notification_enabled" model="ir.config_parameter">
+            <field name="key">ao_base_api.notification_enabled</field>
+            <field name="value">False</field>
+        </record>
+    </data>
+</odoo>

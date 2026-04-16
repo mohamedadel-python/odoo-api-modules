@@ -1,0 +1,8 @@
+<odoo>
+
+    <record id="group_free_checkout" model="res.groups">
+        <field name="name">Free Checkout</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_image_model_tree" model="ir.ui.view">
+        <field name="name">image.model.list</field>
+        <field name="model">image.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id_rel"/>
+                <field name="mimetype"/>
+            </list>
+        </field>
+    </record>
+</odoo>

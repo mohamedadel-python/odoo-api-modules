@@ -1,0 +1,113 @@
+<odoo>
+
+    <!-- List View -->
+    <record id="view_hr_attendance_edit_request_list" model="ir.ui.view">
+        <field name="name">hr.attendance.edit.request.list</field>
+        <field name="model">hr.attendance.edit.request</field>
+        <field name="arch" type="xml">
+            <list string="Attendance Edit Requests" default_order="create_date desc">
+                <field name="employee_id"/>
+                <field name="attendance_id"/>
+                <field name="check_in_new"/>
+                <field name="check_out_new"/>
+                <field name="state"/>
+                <field name="approved_by"/>
+                <field name="approved_on"/>
+                <field name="create_date" string="Requested On"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_hr_attendance_edit_request_form" model="ir.ui.view">
+        <field name="name">hr.attendance.edit.request.form</field>
+        <field name="model">hr.attendance.edit.request</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Edit Request">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved"/>
+                </header>
+
+                <sheet>
+                    <group string="Request Information">
+                        <group>
+                            <field name="employee_id" readonly="state == 'approved'"/>
+                            <field name="attendance_id"
+                                   readonly="state == 'approved'"
+                                   domain="[('employee_id', '=', employee_id)]"/>
+                        </group>
+                    </group>
+
+                    <group string="Requested Attendance Values">
+                        <group>
+                            <field name="check_in_new" readonly="state == 'approved'"/>
+                            <field name="check_out_new" readonly="state == 'approved'"/>
+                        </group>
+                    </group>
+
+                    <group string="Approval Details">
+                        <group>
+                            <field name="approved_by" readonly="1"/>
+                            <field name="approved_on" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_hr_attendance_edit_request_search" model="ir.ui.view">
+        <field name="name">hr.attendance.edit.request.search</field>
+        <field name="model">hr.attendance.edit.request</field>
+        <field name="arch" type="xml">
+            <search string="Attendance Edit Requests">
+                <field name="employee_id"/>
+                <field name="attendance_id"/>
+                <field name="state"/>
+                <field name="approved_by"/>
+
+                <filter name="filter_pending"
+                        string="Pending"
+                        domain="[('state', '=', 'pending')]"/>
+
+                <filter name="filter_approved"
+                        string="Approved"
+                        domain="[('state', '=', 'approved')]"/>
+
+                <group expand="0" string="Group By">
+                    <filter name="group_by_employee"
+                            string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_by_state"
+                            string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_by_approved_by"
+                            string="Approved By"
+                            context="{'group_by': 'approved_by'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hr_attendance_edit_request" model="ir.actions.act_window">
+        <field name="name">Attendance Edit Requests</field>
+        <field name="res_model">hr.attendance.edit.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_hr_attendance_edit_request_search"/>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_hr_attendance_edit_request_root"
+              name="Attendance Edit Requests"
+              parent="hr_attendance.menu_hr_attendance_root"
+              sequence="50"/>
+
+    <menuitem id="menu_hr_attendance_edit_request"
+              name="Requests"
+              parent="menu_hr_attendance_edit_request_root"
+              action="action_hr_attendance_edit_request"
+              sequence="10"/>
+
+</odoo>

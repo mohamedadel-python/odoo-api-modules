@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_attendance_default_timezone" model="ir.config_parameter">
+            <field name="key">ao_attendance_api.default_timezone</field>
+            <field name="value">Asia/Riyadh</field>
+        </record>
+        <record id="param_attendance_checkin_buffer_minutes" model="ir.config_parameter">
+            <field name="key">ao_attendance_api.checkin_buffer_minutes</field>
+            <field name="value">15</field>
+        </record>
+    </data>
+</odoo>

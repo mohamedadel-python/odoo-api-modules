@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_api_refresh_token_system,api.refresh.token.system,model_api_refresh_token,base.group_system,1,1,1,1
+access_api_refresh_token_api_manager,api.refresh.token.api_manager,model_api_refresh_token,ao_base_api.group_api_manager,1,1,1,1
+access_api_request_log_system,api.request.log.system,model_api_request_log,base.group_system,1,1,1,1
+access_api_request_log_api_manager,api.request.log.api_manager,model_api_request_log,ao_base_api.group_api_manager,1,1,0,0
